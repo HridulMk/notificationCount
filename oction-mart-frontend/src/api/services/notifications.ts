@@ -1,0 +1,91 @@
+// src/api/services/notifications.ts
+import axios from "axios";
+
+const API_BASE_URL = "http://localhost:8000/api"; // Adjust for prod
+
+export const notificationService = {
+  async getNotifications(buyerId: number) {
+    const token = localStorage.getItem("authToken");
+    if (!token) throw new Error("No authentication token found");
+
+    const response = await axios.get(
+      `${API_BASE_URL}/buyer/${buyerId}/notifications/`,
+      {
+        headers: { Authorization: `Token ${token}` },
+      }
+    );
+    return response.data;
+  },
+
+  async markAsRead(buyerId: number) {
+    const token = localStorage.getItem("authToken");
+    if (!token) throw new Error("No authentication token found");
+
+    const response = await axios.patch(
+      `${API_BASE_URL}/buyer/${buyerId}/notifications/mark-as-read/`,
+      {},
+      {
+        headers: { Authorization: `Token ${token}` },
+      }
+    );
+    return response.data;
+  },
+
+
+ /* ------------------------
+     Seller Notifications
+  ------------------------ */
+  async getSellerNotifications(sellerId: number) {
+    const token = localStorage.getItem("authToken");
+    if (!token) throw new Error("No authentication token found");
+
+    const response = await axios.get(
+      `${API_BASE_URL}/seller/${sellerId}/notifications/`,
+      {
+        headers: { Authorization: `Token ${token}` },
+      }
+    );
+    return response.data;
+  },
+
+  async markSellerNotificationsAsRead(sellerId: number) {
+    const token = localStorage.getItem("authToken");
+    if (!token) throw new Error("No authentication token found");
+
+    const response = await axios.patch(
+      `${API_BASE_URL}/seller/${sellerId}/notifications/mark-as-read/`,
+      {},
+      {
+        headers: { Authorization: `Token ${token}` },
+      }
+    );
+    return response.data;
+  },
+
+  /* ------------------------
+     Global Notifications
+  ------------------------ */
+  async getAllNotifications() {
+    const token = localStorage.getItem("authToken");
+    if (!token) throw new Error("No authentication token found");
+
+    const response = await axios.get(`${API_BASE_URL}/notifications/`, {
+      headers: { Authorization: `Token ${token}` },
+    });
+    return response.data;
+  },
+
+  async markAllAsRead() {
+    const token = localStorage.getItem("authToken");
+    if (!token) throw new Error("No authentication token found");
+
+    const response = await axios.patch(
+      `${API_BASE_URL}/notifications/mark-all-as-read/`,
+      {},
+      {
+        headers: { Authorization: `Token ${token}` },
+      }
+    );
+    return response.data;
+  },
+};
