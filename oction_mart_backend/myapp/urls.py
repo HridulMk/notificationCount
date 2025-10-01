@@ -23,6 +23,8 @@ from myapp.views.auctions import (
     auctions_by_category, auction_bids, AuctionReviewUpdateView, AuctionView
 )
 from myapp.views.dashboard_view import SellerDashboardView, SellerDashboardCSVView, BuyerDashboardView
+from rest_framework.routers import DefaultRouter
+
 
 # Map NotificationViewSet actions
 notification_viewset = NotificationViewSet.as_view({
@@ -101,6 +103,11 @@ urlpatterns = [
     path('buyer/<int:buyer_id>/notifications/mark-as-read/', NotificationViewSet.as_view({'patch': 'mark_as_read'}), name='buyer-notifications-mark-as-read'),
     path('seller/<int:seller_id>/notifications/', notification_seller, name='seller-notifications'),
     path('seller/<int:seller_id>/notifications/mark-as-read/', NotificationViewSet.as_view({'patch': 'mark_as_read'}), name='seller-notifications-mark-as-read'),
+     path(
+        'notifications/<int:user_id>/unread-count/', 
+        NotificationViewSet.as_view({'get': 'unread_count'}), 
+        name='notifications-unread-count'
+    ),
     path('notifications/', notification_viewset, name='notification-list'),
     path('notifications/mark-all-as-read/', NotificationViewSet.as_view({'patch': 'mark_all_as_read'}), name='notification-mark-all-as-read'),
 ]

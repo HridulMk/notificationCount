@@ -69,6 +69,23 @@ class NotificationViewSet(viewsets.ModelViewSet):
         """Mark all notifications for the authenticated user as read."""
         count = self.get_queryset().filter(is_read=False).update(is_read=True)
         return Response({'status': f'{count} notifications marked as read'})
+    
+    @action(detail=False, methods=['get'], url_path=r'(?P<user_id>\d+)/unread-count')
+    def unread_count(self, request, user_id=None):
+        """
+        Return the count of unread notifications for a specific user.
+        `user_id` is passed in the URL.
+        """
+        if not user_id:
+            return Response({"error": "User ID is required."}, status=400)
+
+        # Ensure users can only check their own notifications
+        if int(user_id) != request.user.id:
+            self.permission_denied(request, message="You can only access your own notifications.")
+
+        unread_count = Notification.objects.filter(user__id=user_id, is_read=False).count()
+        return Response({"unread_count": unread_count})
+
 
 class TriggerAuctionNotificationsView(APIView):
     permission_classes = [permissions.IsAdminUser]  # Restrict to admins for reliability

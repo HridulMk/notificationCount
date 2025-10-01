@@ -11,14 +11,38 @@ const SellerHeader = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-
+  const [unreadCount, setUnreadCount] = useState(0); 
   const navLinks = [
   { href: "/", label: "Home" },
   { href: `/seller-analytics-dashboard/${user?.id}`, label: "Analytics" },
 
   { href: "/seller-listing", label: "List Auction Item" },
   { href: "/seller-launcher", label: "Seller" },
-  {href: `/notifications/${user?.id}`, label: "Notification" },
+  {
+  href: `/notifications/${user?.id}`,
+  label: (
+    <span style={{ position: "relative", display: "inline-flex", alignItems: "center" }}>
+      Notification
+      {unreadCount > 0 && (
+        <span
+          style={{
+            marginLeft: "6px",
+            background: "red",
+            color: "white",
+            borderRadius: "50%",
+            fontSize: "0.7rem",
+            fontWeight: "bold",
+            padding: "2px 6px",
+            lineHeight: 1,
+          }}
+        >
+          {unreadCount}
+        </span>
+      )}
+    </span>
+  ),
+}
+
 ];
 
   useEffect(() => {

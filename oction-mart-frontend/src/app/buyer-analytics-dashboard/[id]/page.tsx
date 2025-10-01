@@ -98,7 +98,9 @@ export default function BuyerAnalytics() {
     <Box
       key={index}
       sx={{
-        width: 220,
+        flex: "1 1 220px",
+        maxWidth: 250,
+
         height: 150,
         background: metric.gradient,
         borderRadius: 4,

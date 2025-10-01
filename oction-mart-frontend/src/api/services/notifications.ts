@@ -88,4 +88,17 @@ export const notificationService = {
     );
     return response.data;
   },
+
+  // api/services/notifications.ts
+async  getUnreadCount() {
+  const token = localStorage.getItem("authToken");
+  if (!token) throw new Error("No authentication token found");
+
+  const response = await axios.get(`${API_BASE_URL}/notifications/unread-count/`, {
+    headers: { Authorization: `Token ${token}` },
+  });
+
+  return response.data.unread_count;
+}
+
 };

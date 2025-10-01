@@ -216,134 +216,130 @@ export default function SellerAnalyticsDashboard() {
                 ))}
               </Grid>
 
-              {/* Charts Section */}
-              <Grid container spacing={20} mt={10} sx={{ maxWidth: "1200px" }}  >
-                <Grid item xs={12} md={6}>
-                  <Card>
-                    <CardContent>
-                      <Typography variant="h6"  color="textSecondary">Revenue Trend</Typography>
-                      <ResponsiveContainer width="100%" height={250}>
-                        <LineChart data={charts.revenue_trend}>
-                          <CartesianGrid strokeDasharray="3 3" />
-                          <XAxis dataKey="month" tickFormatter={formatMonth} />
-                          <YAxis />
-                          <Tooltip />
-                          <Line type="monotone" dataKey="total" stroke="#8884d8" />
-                        </LineChart>
-                      </ResponsiveContainer>
-                    </CardContent>
-                  </Card>
-                </Grid>
-
-                <Grid item xs={12} md={6}>
-                  <Card>
-                    <CardContent>
-                      <Typography variant="h6" color="textSecondary">Orders vs Sales</Typography>
-                      <ResponsiveContainer width="100%" height={250}>
-                        <BarChart data={charts.orders_vs_sales}>
-                          <CartesianGrid strokeDasharray="3 3" />
-                          <XAxis dataKey="month" tickFormatter={formatMonth} />
-                          <YAxis />
-                          <Tooltip />
-                          <Legend />
-                          <Bar dataKey="orders" fill="#82ca9d" />
-                          <Bar dataKey="sales" fill="#8884d8" />
-                        </BarChart>
-                      </ResponsiveContainer>
-                    </CardContent>
-                  </Card>
-                </Grid>
-
-                {/* Sales by Category */}
-<Grid item xs={12} md={6}>
-  <Card>
-    <CardContent>
-      <Typography variant="h6" color="textSecondary" gutterBottom>
-        Sales by Category
-      </Typography>
-
-      <ResponsiveContainer width="100%" height={250}>
-        <PieChart>
-          <Pie
-            data={charts.category_share}
-            cx="50%"
-            cy="50%"
-            outerRadius={80}
-            innerRadius={40}
-            dataKey="sales"
-            label
-          >
-            {charts.category_share.map((entry, index) => (
-              <Cell
-                key={`cell-${index}`}
-                fill={COLORS[index % COLORS.length]}
-              />
-            ))}
-          </Pie>
-          <Tooltip />
-        </PieChart>
-      </ResponsiveContainer>
-
-      {/* Category Names Below */}
-      <Box
-        mt={2}
-        display="flex"
-        justifyContent="center"
-        flexWrap="wrap"
-        gap={2}
-      >
-        {charts.category_share.map((entry, index) => (
-          <Box
-            key={`label-${index}`}
-            display="flex"
-            alignItems="center"
-            gap={1}
-          >
-            <Box
-              sx={{
-                width: 14,
-                height: 14,
-                borderRadius: '50%',
-                bgcolor: COLORS[index % COLORS.length],
-              }}
-            />
-            <Typography variant="body2">
-              {entry.category} (₹{entry.sales})
-            </Typography>
-          </Box>
-        ))}
-      </Box>
-    </CardContent>
-  </Card>
-</Grid>
-
-
-              <Box
-  sx={{
-    display: "flex",
-    justifyContent: "center",
+             {/* Charts Section */}
+<Grid
+  container
+  spacing={4}
+  mt={20}
+  sx={{ paddingTop: 3, 
+    maxWidth: "1200px",
     width: "100%",
-     // margin bottom
+    margin: "0 auto",
   }}
 >
-  <Card sx={{ width: { xs: "100%", sm: "90%", md: "80%", lg: "70%" } }}>
-                
-                    <CardContent>
-                      <Typography variant="h6" color="textSecondary">Top Buyers</Typography>
-                      <ResponsiveContainer width="100%" height={250}>
-                        <BarChart data={[...charts.top_buyers].sort((a,b)=>b.total_spent-a.total_spent)}>
-                          <CartesianGrid strokeDasharray="3 3" />
-                          <XAxis dataKey="auction_winner__username" tick={{ fontSize: 12 }} angle={-20} textAnchor="end"/>
-                          <YAxis />
-                          <Tooltip formatter={(value:number)=>`₹${value}`} />
-                          <Legend />
-                          <Bar dataKey="total_spent" fill="#0088FE" />
-                        </BarChart>
-                      </ResponsiveContainer>
-                    </CardContent>
-                  </Card>
-                </Box>
-              </Grid>
+  {/* Revenue Trend */}
+  <Grid item xs={12} md={6}>
+    <Card>
+      <CardContent>
+        <Typography variant="h6" color="textSecondary" gutterBottom>
+          Revenue Trend
+        </Typography>
+        <ResponsiveContainer width="100%" height={250}>
+          <LineChart data={charts.revenue_trend}>
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis dataKey="month" tickFormatter={formatMonth} />
+            <YAxis />
+            <Tooltip />
+            <Line type="monotone" dataKey="total" stroke="#8884d8" />
+          </LineChart>
+        </ResponsiveContainer>
+      </CardContent>
+    </Card>
+  </Grid>
+
+  {/* Orders vs Sales */}
+  <Grid item xs={12} md={6}>
+    <Card>
+      <CardContent>
+        <Typography variant="h6" color="textSecondary" gutterBottom>
+          Orders vs Sales
+        </Typography>
+        <ResponsiveContainer width="100%" height={250}>
+          <BarChart data={charts.orders_vs_sales}>
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis dataKey="month" tickFormatter={formatMonth} />
+            <YAxis />
+            <Tooltip />
+            <Legend />
+            <Bar dataKey="orders" fill="#82ca9d" />
+            <Bar dataKey="sales" fill="#8884d8" />
+          </BarChart>
+        </ResponsiveContainer>
+      </CardContent>
+    </Card>
+  </Grid>
+
+  {/* Sales by Category */}
+  <Grid item xs={12} md={6}>
+    <Card>
+      <CardContent>
+        <Typography variant="h6" color="textSecondary" gutterBottom>
+          Sales by Category
+        </Typography>
+        <ResponsiveContainer width="100%" height={250}>
+          <PieChart>
+            <Pie
+              data={charts.category_share}
+              cx="50%"
+              cy="50%"
+              outerRadius={80}
+              innerRadius={40}
+              dataKey="sales"
+              label
+            >
+              {charts.category_share.map((entry, index) => (
+                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+              ))}
+            </Pie>
+            <Tooltip />
+          </PieChart>
+        </ResponsiveContainer>
+        <Box mt={2} display="flex" justifyContent="center" flexWrap="wrap" gap={2}>
+          {charts.category_share.map((entry, index) => (
+            <Box key={`label-${index}`} display="flex" alignItems="center" gap={1}>
+              <Box
+                sx={{
+                  width: 14,
+                  height: 14,
+                  borderRadius: "50%",
+                  bgcolor: COLORS[index % COLORS.length],
+                }}
+              />
+              <Typography variant="body2">{entry.category} (₹{entry.sales})</Typography>
+            </Box>
+          ))}
+        </Box>
+      </CardContent>
+    </Card>
+  </Grid>
+
+  {/* Top Buyers */}
+  <Grid item xs={12} sm={12} md={8} lg={6}>
+  <Card sx={{ borderRadius: 2, width: "300px" }}>
+      <CardContent>
+        <Typography variant="h6" color="textSecondary" gutterBottom>
+          Top Buyers
+        </Typography>
+        <ResponsiveContainer width="100%" height={250}>
+          <BarChart data={[...charts.top_buyers].sort((a, b) => b.total_spent - a.total_spent)}>
+            <CartesianGrid strokeDasharray="3 3" />
+            <XAxis
+              dataKey="auction_winner__username"
+              tick={{ fontSize: 12 }}
+              angle={-20}
+              textAnchor="end"
+            />
+            <YAxis />
+            <Tooltip formatter={(value: number) => `₹${value}`} />
+            <Legend />
+            <Bar dataKey="total_spent" fill="#0088FE" />
+          </BarChart>
+        </ResponsiveContainer>
+      </CardContent>
+    </Card>
+  </Grid>
+</Grid>
+
             </>
           )}
         </Box>

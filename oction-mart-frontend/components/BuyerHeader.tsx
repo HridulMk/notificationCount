@@ -10,6 +10,39 @@ const BuyerHeader = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0); 
+
+  useEffect(() => {
+  if (isAuthenticated && user?.id) {
+    const fetchUnreadCount = async () => {
+      try {
+        const token = localStorage.getItem("authToken");
+        if (!token) return;
+
+        const res = await fetch(`/notifications/${user.id}/unread-count/`, {
+          headers: {
+            Authorization: `Token ${token}`,
+          },
+        });
+
+        if (!res.ok) throw new Error("Failed to fetch unread count");
+
+        const data = await res.json();
+        setUnreadCount(data.unread_count);
+      } catch (err) {
+        console.error("Error fetching unread count:", err);
+      }
+    };
+
+    fetchUnreadCount();
+
+    // Optional: auto-refresh every 15 seconds
+    const interval = setInterval(fetchUnreadCount, 15000);
+    return () => clearInterval(interval);
+  }
+}, [isAuthenticated, user?.id]);
+
+
 
 
 const navLinks = [
@@ -18,7 +51,32 @@ const navLinks = [
   { href: `/buyer-analytics-dashboard/${user?.id}`, label: "Your Dashboard" },
   { href: "/buyer-launch", label: "Buyer" },
    { href: `/watchlist/${user?.id}`, label: "Watchlist" },
-    {href: `/notifications/${user?.id}`, label: "Notification" },
+   {
+  href: `/notifications/${user?.id}`,
+  label: (
+    <span style={{ position: "relative", display: "inline-flex", alignItems: "center" }}>
+      Notification
+      {unreadCount > 0 && (
+        <span
+          style={{
+            marginLeft: "6px",
+            background: "red",
+            color: "white",
+            borderRadius: "50%",
+            fontSize: "0.7rem",
+            fontWeight: "bold",
+            padding: "2px 6px",
+            lineHeight: 1,
+          }}
+        >
+          {unreadCount}
+        </span>
+      )}
+    </span>
+  ),
+}
+
+
 ];
 
 
